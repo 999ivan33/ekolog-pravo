@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правовые и экономические аспекты природопользования | СКОШИ №30</title>
+    <style>
+        :root {
+            --primary: #005bbb;
+            --accent: #ffb703;
+            --success: #06d6a0;
+            --danger: #e63946;
+            --background: #f8f9fa;
+            --text: #333333;
+            --secondary: #6c757d;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .logo-img {
+            background: white;
+            color: var(--primary);
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            font-weight: bold;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.3;
+        }
+
+        .school-info {
+            text-align: center;
+        }
+
+        .school-info h1 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .school-info p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            position: relative;
+            counter-reset: step;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 20%;
+        }
+
+        .step-bubble {
+            width: 34px;
+            height: 34px;
+            background-color: #e0e0e0;
+            color: var(--text);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        .step-active .step-bubble {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .step-completed .step-bubble {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .step-active .step-label {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .step-completed .step-label {
+            color: var(--success);
+        }
+
+        .lesson-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            font-size: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .card-title {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .fact-card {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f0f8ff;
+            border-radius: var(--radius);
+        }
+
+        .fact-icon {
+            font-size: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        .table th, .table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            transition: var(--transition);
+            margin: 5px;
+            width: calc(100% - 10px);
+        }
+
+        .btn:hover {
+            background: #004a9b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-accent:hover {
+            background: #e6a500;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #05c18e;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn-group .btn {
+            width: 48%;
+        }
+
+        .task-container {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .task-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .task-icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            margin: 15px 0;
+        }
+
+        .option {
+            margin-bottom: 10px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background: #e9ecef;
+        }
+
+        .option.selected {
+            background: #d1ecf1;
+            border-left: 4px solid var(--primary);
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .matching-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .matching-pair {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+        }
+
+        .matching-term {
+            font-weight: bold;
+            width: 45%;
+        }
+
+        .matching-select {
+            width: 50%;
+            padding: 8px;
+            border-radius: var(--radius);
+            border: 1px solid #ced4da;
+        }
+
+        .sortable-list {
+            margin: 15px 0;
+        }
+
+        .sortable-item {
+            padding: 12px 15px;
+            background: #f8f9fa;
+            margin-bottom: 8px;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: move;
+            transition: var(--transition);
+        }
+
+        .sortable-item:hover {
+            background: #e9ecef;
+        }
+
+        .sortable-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .sortable-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .fill-blanks {
+            margin: 15px 0;
+        }
+
+        .blank-text {
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .blank-input {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: var(--radius);
+            margin: 0 5px;
+            width: 120px;
+        }
+
+        .true-false-container {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .true-false-option {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .true-false-option.selected-true {
+            border-color: var(--success);
+            background: rgba(6, 214, 160, 0.1);
+        }
+
+        .true-false-option.selected-false {
+            border-color: var(--danger);
+            background: rgba(230, 57, 70, 0.1);
+        }
+
+        .timer-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 10px 15px;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            margin-bottom: 15px;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        .timer {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .timer-normal {
+            background: var(--primary);
+            color: white;
+        }
+
+        .timer-warning {
+            background: var(--accent);
+            color: var(--text);
+            animation: pulse 1.5s infinite;
+        }
+
+        .timer-danger {
+            background: var(--danger);
+            color: white;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+
+        .rating-container {
+            margin-top: 30px;
+        }
+
+        .rating-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .rating-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+        }
+
+        .rating-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .rating-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .name-input {
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: var(--radius);
+            width: 100%;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .feedback {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: var(--radius);
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .feedback-correct {
+            background: rgba(6, 214, 160, 0.2);
+            color: #055e45;
+            border: 1px solid var(--success);
+        }
+
+        .feedback-incorrect {
+            background: rgba(230, 57, 70, 0.2);
+            color: #8a1c1c;
+            border: 1px solid var(--danger);
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+                margin: 0 auto;
+            }
+            
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+            }
+            
+            .school-info {
+                text-align: right;
+            }
+            
+            .btn {
+                width: auto;
+            }
+            
+            .btn-group .btn {
+                width: auto;
+            }
+            
+            .true-false-container {
+                justify-content: center;
+            }
+            
+            .true-false-option {
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-img">
+                ГКОУ СКОШИ №30<br>
+                ИМЕНИ<br>
+                К.А.МИКАЭЛЬЯНА
+            </div>
+        </div>
+        <div class="school-info">
+            <h1>Государственное казённое общеобразовательное учреждение города Москвы</h1>
+            <p>"Специальная (коррекционная) общеобразовательная школа-интернат №30 имени К.А. Микаэльяна"</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-step step-active" id="step1">
+                <div class="step-bubble">1</div>
+                <div class="step-label">Введение</div>
+            </div>
+            <div class="progress-step" id="step2">
+                <div class="step-bubble">2</div>
+                <div class="step-label">Теория</div>
+            </div>
+            <div class="progress-step" id="step3">
+                <div class="step-bubble">3</div>
+                <div class="step-label">Задания</div>
+            </div>
+            <div class="progress-step" id="step4">
+                <div class="step-bubble">4</div>
+                <div class="step-label">Результаты</div>
+            </div>
+            <div class="progress-step" id="step5">
+                <div class="step-bubble">5</div>
+                <div class="step-label">Рейтинг</div>
+            </div>
+        </div>
+
+        <!-- Этап 1: Введение -->
+        <div id="step1-content" class="lesson-content">
+            <h2 class="section-title">💬 Введение в тему</h2>
+            
+            <div class="card">
+                <p>Тема <strong>«Правовые и экономические аспекты природопользования»</strong> крайне актуальна в современном мире, где экологические проблемы становятся все более острыми. Понимание правовых основ и экономических механизмов природопользования необходимо для формирования экологической культуры и устойчивого развития общества.</p>
+            </div>
+            
+            <h3 class="card-title">Цель урока</h3>
+            <div class="card">
+                <p>Ученики узнают основные понятия экологического права, методы правового регулирования, механизмы обеспечения экологической безопасности, а также научатся различать виды юридической ответственности за экологические правонарушения.</p>
+            </div>
+            
+            <h3 class="card-title">Практическая польза</h3>
+            <div class="card">
+                <p>Знания, полученные на уроке, помогут в повседневной жизни:</p>
+                <ul>
+                    <li>Понимать свои экологические права и обязанности</li>
+                    <li>Осознавать последствия экологических правонарушений</li>
+                    <li>Участвовать в защите окружающей среды</li>
+                    <li>Принимать экологически ответственные решения</li>
+                </ul>
+            </div>
+            
+            <h3 class="card-title">Ключевые факты</h3>
+            
+            <div class="fact-card">
+                <div class="fact-icon">⚖️</div>
+                <div>
+                    <strong>Экологическое право</strong> — это более 50 федеральных законов и кодексов, регулирующих отношения в сфере охраны окружающей среды.
+                </div>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">💰</div>
+                <div>
+                    <strong>Эколого-экономический ущерб</strong> в России оценивается в 4-6% ВВП ежегодно, что составляет около 5-7 трлн рублей.
+                </div>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">🌍</div>
+                <div>
+                    Согласно ст. 42 Конституции РФ, каждый имеет право на <strong>благоприятную окружающую среду</strong> и обязан ее сохранять.
+                </div>
+            </div>
+            
+            <div class="fact-card">
+                <div class="fact-icon">📊</div>
+                <div>
+                    Более 65% экологических правонарушений в России относятся к <strong>административным</strong>, а около 5% — к <strong>уголовным</strong>.
+                </div>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn" onclick="navigateToStep(2)">Далее →</button>
+            </div>
+        </div>
+
+        <!-- Этап 2: Теоретическая часть -->
+        <div id="step2-content" class="lesson-content hidden">
+            <h2 class="section-title">📘 Теоретическая часть</h2>
+            
+            <h3 class="card-title">1. Экологическое право (ЭП)</h3>
+            <div class="card">
+                <table class="table">
+                    <tr>
+                        <th>Аспект</th>
+                        <th>Описание</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Определение</strong></td>
+                        <td>Совокупность норм, регулирующих общественные отношения в сфере взаимодействия общества и природы с целью <strong>сохранения, рационального использования и оздоровления</strong> окружающей среды.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Объект</strong></td>
+                        <td><strong>Окружающая среда</strong> — природная среда, природные, природно-антропогенные и антропогенные объекты.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Предмет</strong></td>
+                        <td><strong>Экологические правоотношения</strong> (взаимодействие человека/общества и природы).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Компоненты среды</strong></td>
+                        <td>Земля, недра, почвы, воды, атмосферный воздух, растительный и животный мир.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Источники</strong></td>
+                        <td><strong>Конституция РФ</strong> (ст. 42), <strong>Федеральные законы</strong> (например, «Об охране окружающей среды»), <strong>Кодексы</strong> (Земельный, Водный, Лесной).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Разделы ЭП</strong></td>
+                        <td><strong>Природоресурсное право</strong> (использование природных ресурсов) и <strong>Природоохранное право</strong> (охрана среды от негативного воздействия).</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h3 class="card-title">2. Методы правового регулирования</h3>
+            <div class="card">
+                <table class="table">
+                    <tr>
+                        <th>Метод</th>
+                        <th>Характеристика</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Императивный</strong></td>
+                        <td>Основан на властно-обязательных предписаниях (власть-подчинение). Применяется в сфере государственного контроля, нормирования, установления ответственности.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Диспозитивный</strong></td>
+                        <td>Основан на равенстве сторон и возможности выбора варианта поведения (например, заключение договоров на природопользование).</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h3 class="card-title">3. Права и обязанности граждан (ст. 42 Конституции РФ)</h3>
+            <div class="card">
+                <h4>Права:</h4>
+                <ol>
+                    <li>На <strong>благоприятную</strong> окружающую среду.</li>
+                    <li>На <strong>достоверную информацию</strong> о ее состоянии.</li>
+                    <li>На <strong>возмещение ущерба</strong>, причиненного здоровью или имуществу экологическим правонарушением.</li>
+                    <li>Создавать <strong>общественные объединения</strong>, обращаться в суд.</li>
+                </ol>
+                
+                <h4>Обязанности:</h4>
+                <ol>
+                    <li><strong>Сохранять</strong> природу и окружающую среду.</li>
+                    <li><strong>Бережно относиться</strong> к природным богатствам.</li>
+                    <li><strong>Соблюдать требования</strong> экологического законодательства (например, ресурсосбережение).</li>
+                </ol>
+            </div>
+            
+            <h3 class="card-title">4. Механизмы обеспечения экологической безопасности</h3>
+            <div class="card">
+                <h4>А. Нормирование</h4>
+                <p>Государство устанавливает нормативы для регулирования качества среды и воздействия на нее.</p>
+                
+                <table class="table">
+                    <tr>
+                        <th>Вид норматива</th>
+                        <th>Цель</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Качества ОС</strong></td>
+                        <td>Оценка состояния среды, сохранение экосистем (например, ПДК — предельно допустимая концентрация).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Допустимого воздействия</strong></td>
+                        <td>Предотвращение негативного влияния хозяйственной деятельности (например, ПДВ — предельно допустимый выброс).</td>
+                    </tr>
+                </table>
+                
+                <h4>Б. Оценка и Контроль</h4>
+                <table class="table">
+                    <tr>
+                        <th>Механизм</th>
+                        <th>Назначение</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Экологическая экспертиза</strong></td>
+                        <td>Оценка соответствия проекта (планируемой деятельности) экологическим требованиям <strong>до его реализации</strong> (предупреждение).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Экологический аудит</strong></td>
+                        <td>Независимая проверка соблюдения требований на <strong>уже существующем объекте</strong> (предприятии).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Экологический контроль</strong></td>
+                        <td>Надзор за соблюдением законодательства (государственный, производственный, общественный).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Экологический мониторинг</strong></td>
+                        <td>Систематическое наблюдение за состоянием окружающей среды.</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <h3 class="card-title">5. Юридическая ответственность за экологические правонарушения</h3>
+            <div class="card">
+                <p><strong>Экологическое правонарушение:</strong> Виновное противоправное деяние, причиняющее вред окружающей среде или посягающее на экологические права граждан.</p>
+                
+                <table class="table">
+                    <tr>
+                        <th>Вид ответственности</th>
+                        <th>Применение</th>
+                        <th>Пример</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Дисциплинарная</strong></td>
+                        <td>Нарушение трудовых обязанностей, связанных с охраной природы (например, невыполнение инструкций).</td>
+                        <td>Замечание, выговор.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Имущественная</strong> (Гражданско-правовая)</td>
+                        <td><strong>Возмещение вреда/ущерба</strong> окружающей среде. Носит компенсационный характер.</td>
+                        <td>Взыскание ущерба в денежной форме.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Административная</strong></td>
+                        <td>Нарушения, не влекущие уголовной ответственности (наиболее часто применяется).</td>
+                        <td>Штрафы, приостановление деятельности (КоАП РФ).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Уголовная</strong></td>
+                        <td>Наиболее опасные деяния, повлекшие тяжкие последствия (например, загрязнение вод, порча земли, незаконная охота).</td>
+                        <td>Лишение свободы, принудительные работы, штрафы (УК РФ).</td>
+                    </tr>
+                </table>
+                
+                <p><strong>Функции ответственности:</strong> карательная, компенсационная, предупредительно-воспитательная, стимулирующая.</p>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn" onclick="navigateToStep(1)">← Назад</button>
+                <button class="btn btn-accent" onclick="startTasks()">Перейти к заданиям →</button>
+            </div>
+        </div>
+
+        <!-- Этап 3: Интерактивные задания -->
+        <div id="step3-content" class="lesson-content hidden">
+            <div class="timer-container">
+                <div id="timer" class="timer timer-normal">08:00</div>
+            </div>
+            
+            <h2 class="section-title">🧩 Интерактивные задания</h2>
+            <p>Выполните 6 заданий для проверки знаний. На выполнение всех заданий отводится 8 минут. За правильные ответы вы получите баллы, а за оставшееся время — дополнительные бонусы!</p>
+            
+            <!-- Задание 1: Одиночный выбор -->
+            <div class="task-container" id="task1">
+                <h3 class="task-title"><span class="task-icon">🔹</span> Задание 1. Одиночный выбор</h3>
+                <div class="question">Что является объектом экологического права?</div>
+                <div class="options">
+                    <div class="option" onclick="selectOption(this, 'task1')">
+                        <input type="radio" name="task1" value="a"> Природные ресурсы
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'task1')">
+                        <input type="radio" name="task1" value="b"> Окружающая среда
+                    </div>
+                    <div class="option" onclick="selectOption(this, 'task1')">
+                        <input type="radio" name="task1" value="c"> Экологические правоотношения
+                    </div>
+                </div>
+                <div id="feedback-task1" class="feedback hidden"></div>
+            </div>
+            
+            <!-- Задание 2: Множественный выбор -->
+            <div class="task-container" id="task2">
+                <h3 class="task-title"><span class="task-icon">🔹</span> Задание 2. Множественный выбор</h3>
+                <div class="question">Какие права граждан в области экологии закреплены в ст. 42 Конституции РФ? (Выберите два варианта)</div>
+                <div class="options">
+                    <div class="option" onclick="toggleOption(this, 'task2')">
+                        <input type="checkbox" name="task2" value="a"> На благоприятную окружающую среду
+                    </div>
+                    <div class="option" onclick="toggleOption(this, 'task2')">
+                        <input type="checkbox" name="task2" value="b"> На достоверную информацию о состоянии среды
+                    </div>
+                    <div class="option" onclick="toggleOption(this, 'task2')">
+                        <input type="checkbox" name="task2" value="c"> На бесплатное пользование природными ресурсами
+                    </div>
+                    <div class="option" onclick="toggleOption(this, 'task2')">
+                        <input type="checkbox" name="task2" value="d"> На возмещение ущерба от экологических правонарушений
+                    </div>
+                </div>
+                <div id="feedback-task2" class="feedback hidden"></div>
+            </div>
+            
+            <!-- Задание 3: Сопоставление -->
+            <div class="task-container" id="task3">
+                <h3 class="task-title"><span class="task-icon">🔹</span> Задание 3. Сопоставление</h3>
+                <div class="question">Установите соответствие между видами юридической ответственности и их характеристиками:</div>
+                <div class="matching-container">
+                    <div class="matching-pair">
+                        <div class="matching-term">Административная</div>
+                        <select class="matching-select" onchange="checkMatching('task3')">
+                            <option value="">Выберите соответствие</option>
+                            <option value="a">Наиболее опасные деяния, лишение свободы</option>
+                            <option value="b">Штрафы, приостановление деятельности</option>
+                            <option value="c">Возмещение вреда в денежной форме</option>
+                            <option value="d">Замечание, выговор по месту работы</option>
+                        </select>
+                    </div>
+                    <div class="matching-pair">
+                        <div class="matching-term">Уголовная</div>
+                        <select class="matching-select" onchange="checkMatching('task3')">
+                            <option value="">Выберите соответствие</option>
+                            <option value="a">Наиболее опасные деяния, лишение свободы</option>
+                            <option value="b">Штрафы, приостановление деятельности</option>
+                            <option value="c">Возмещение вреда в денежной форме</option>
+                            <option value="d">Замечание, выговор по месту работы</option>
+                        </select>
+                    </div>
+                    <div class="matching-pair">
+                        <div class="matching-term">Имущественная</div>
+                        <select class="matching-select" onchange="checkMatching('task3')">
+                            <option value="">Выберите соответствие</option>
+                            <option value="a">Наиболее опасные деяния, лишение свободы</option>
+                            <option value="b">Штрафы, приостановление деятельности</option>
+                            <option value="c">Возмещение вреда в денежной форме</option>
+                            <option value="d">Замечание, выговор по месту работы</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="feedback-task3" class="feedback hidden"></div>
+            </div>
+            
+            <!-- Задание 4: Упорядочивание -->
+            <div class="task-container" id="task4">
+                <h3 class="task-title"><span class="task-icon">🔹</span> Задание 4. Упорядочивание</h3>
+                <div class="question">Расположите механизмы обеспечения экологической безопасности в правильной последовательности (от предупредительных к контрольным):</div>
+                <div class="sortable-list" id="sortable-list">
+                    <div class="sortable-item" data-value="c">
+                        Экологический контроль
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveDown(this)">↓</button>
+                        </div>
+                    </div>
+                    <div class="sortable-item" data-value="a">
+                        Нормирование
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveDown(this)">↓</button>
+                        </div>
+                    </div>
+                    <div class="sortable-item" data-value="b">
+                        Экологическая экспертиза
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveDown(this)">↓</button>
+                        </div>
+                    </div>
+                    <div class="sortable-item" data-value="d">
+                        Экологический мониторинг
+                        <div class="sortable-buttons">
+                            <button class="sortable-btn" onclick="moveUp(this)">↑</button>
+                            <button class="sortable-btn" onclick="moveDown(this)">↓</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="feedback-task4" class="feedback hidden"></div>
+            </div>
+            
+            <!-- Задание 5: Заполнение пропусков -->
+            <div class="task-container" id="task5">
+                <h3 class="task-title"><span class="task-icon">🔹</span> Задание 5. Заполнение пропусков</h3>
+                <div class="question">Вставьте пропущенные слова в определение:</div>
+                <div class="fill-blanks">
+                    <div class="blank-text">
+                        <strong>Эколого-экономический ущерб</strong> — это 
+                        <input type="text" class="blank-input" id="blank1" placeholder="..."> 
+                        оценка негативных изменений компонентов окружающей среды, вызванных 
+                        <input type="text" class="blank-input" id="blank2" placeholder="..."> 
+                        или нерациональным использованием природных ресурсов.
+                    </div>
+                </div>
+                <div id="feedback-task5" class="feedback hidden"></div>
+            </div>
+            
+            <!-- Задание 6: Верно/Неверно -->
+            <div class="task-container" id="task6">
+                <h3 class="task-title"><span class="task-icon">🔹</span> Задание 6. Верно/Неверно</h3>
+                <div class="question">Определите, верны ли следующие утверждения:</div>
+                
+                <div class="true-false-container">
+                    <div class="true-false-option" onclick="selectTrueFalse(this, 'task6a', true)">
+                        ✅ Верно
+                    </div>
+                    <div class="true-false-option" onclick="selectTrueFalse(this, 'task6a', false)">
+                        ❌ Неверно
+                    </div>
+                </div>
+                <div class="question">Экологическая экспертиза проводится после реализации проекта для оценки его воздействия на окружающую среду.</div>
+                <div id="feedback-task6a" class="feedback hidden"></div>
+                
+                <div class="true-false-container" style="margin-top: 20px;">
+                    <div class="true-false-option" onclick="selectTrueFalse(this, 'task6b', true)">
+                        ✅ Верно
+                    </div>
+                    <div class="true-false-option" onclick="selectTrueFalse(this, 'task6b', false)">
+                        ❌ Неверно
+                    </div>
+                </div>
+                <div class="question">Диспозитивный метод правового регулирования основан на властно-обязательных предписаниях и отношениях власти-подчинения.</div>
+                <div id="feedback-task6b" class="feedback hidden"></div>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn" onclick="navigateToStep(2)">← Назад к теории</button>
+                <button class="btn btn-success" onclick="checkAllTasks()">Проверить ответы</button>
+            </div>
+        </div>
+
+        <!-- Этап 4: Результаты -->
+        <div id="step4-content" class="lesson-content hidden">
+            <h2 class="section-title">📊 Результаты выполнения</h2>
+            
+            <div class="results-container">
+                <div id="score-message"></div>
+                <div class="score-display" id="final-score">0</div>
+                <div id="score-details"></div>
+                <div id="bonus-details"></div>
+                
+                <div id="excellent-result" class="hidden">
+                    <h3>Отлично! 🌟</h3>
+                    <p>Вы прекрасно усвоили материал по правовым и экономическим аспектам природопользования! Продолжайте в том же духе!</p>
+                </div>
+                
+                <div id="good-result" class="hidden">
+                    <h3>Хорошо! 👍</h3>
+                    <p>Вы хорошо разбираетесь в теме, но есть моменты, которые стоит повторить.</p>
+                </div>
+                
+                <div id="average-result" class="hidden">
+                    <h3>Повтори тему 📘</h3>
+                    <p>Вы усвоили основные понятия, но рекомендуем повторить материал для лучшего понимания.</p>
+                </div>
+                
+                <div id="poor-result" class="hidden">
+                    <h3>Нужно повторить материал 🔁</h3>
+                    <p>Вам стоит внимательно изучить материал еще раз и пройти тест заново.</p>
+                </div>
+                
+                <div class="rating-container">
+                    <h3>Введите ваше имя для таблицы рейтинга:</h3>
+                    <input type="text" class="name-input" id="student-name" placeholder="Ваше имя" maxlength="20">
+                    <button class="btn btn-success" onclick="saveResult()">Сохранить результат</button>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="navigateToStep(3)">← Вернуться к заданиям</button>
+                    <button class="btn btn-accent" onclick="navigateToStep(5)">Посмотреть рейтинг →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Этап 5: Рейтинг -->
+        <div id="step5-content" class="lesson-content hidden">
+            <h2 class="section-title">🏆 Рейтинг TOP-5</h2>
+            
+            <div class="rating-container">
+                <table class="rating-table" id="rating-table">
+                    <tr>
+                        <th>Место</th>
+                        <th>Имя</th>
+                        <th>Баллы</th>
+                        <th>Дата</th>
+                    </tr>
+                    <!-- Рейтинг будет заполнен JavaScript -->
+                </table>
+                
+                <div class="btn-group">
+                    <button class="btn" onclick="navigateToStep(4)">← Назад к результатам</button>
+                    <button class="btn btn-accent" onclick="resetProgress()">🔁 Пройти снова</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // StateManager - управление состоянием урока
+        const state = {
+            currentStep: 1,
+            tasksTimeLeft: 480, // 8 минут в секундах
+            taskAnswers: {
+                task1: null,
+                task2: [],
+                task3: {0: null, 1: null, 2: null},
+                task4: [],
+                task5: {blank1: '', blank2: ''},
+                task6: {a: null, b: null}
+            },
+            scores: {
+                attempts: 0,
+                bestScore: 0
+            },
+            rating: [],
+            timerInterval: null
+        };
+
+        // NavigationManager - навигация между этапами
+        function navigateToStep(step) {
+            // Скрываем все содержимое этапов
+            document.querySelectorAll('.lesson-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Показываем выбранный этап
+            document.getElementById(`step${step}-content`).classList.remove('hidden');
+            
+            // Обновляем прогресс-бар
+            document.querySelectorAll('.progress-step').forEach((el, index) => {
+                el.classList.remove('step-active', 'step-completed');
+                if (index + 1 === step) {
+                    el.classList.add('step-active');
+                } else if (index + 1 < step) {
+                    el.classList.add('step-completed');
+                }
+            });
+            
+            // Обновляем состояние
+            state.currentStep = step;
+            saveState();
+            
+            // Если переходим к заданиям, запускаем таймер
+            if (step === 3 && !state.timerInterval) {
+                startTimer();
+            }
+        }
+
+        // TimerManager - управление таймером заданий
+        function startTimer() {
+            state.timerInterval = setInterval(() => {
+                state.tasksTimeLeft--;
+                updateTimerDisplay();
+                
+                if (state.tasksTimeLeft <= 0) {
+                    clearInterval(state.timerInterval);
+                    checkAllTasks();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(state.tasksTimeLeft / 60);
+            const seconds = state.tasksTimeLeft % 60;
+            const timerElement = document.getElementById('timer');
+            
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Изменяем цвет таймера в зависимости от оставшегося времени
+            timerElement.classList.remove('timer-normal', 'timer-warning', 'timer-danger');
+            
+            if (state.tasksTimeLeft > 240) {
+                timerElement.classList.add('timer-normal');
+            } else if (state.tasksTimeLeft > 120) {
+                timerElement.classList.add('timer-warning');
+            } else {
+                timerElement.classList.add('timer-danger');
+            }
+        }
+
+        function startTasks() {
+            navigateToStep(3);
+        }
+
+        // TaskManager - обработка интерактивных заданий
+        function selectOption(element, taskId) {
+            const options = document.querySelectorAll(`#${taskId} .option`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            const selectedValue = element.querySelector('input').value;
+            state.taskAnswers[taskId] = selectedValue;
+            saveState();
+        }
+
+        function toggleOption(element, taskId) {
+            element.classList.toggle('selected');
+            
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                if (!state.taskAnswers[taskId].includes(checkbox.value)) {
+                    state.taskAnswers[taskId].push(checkbox.value);
+                }
+            } else {
+                state.taskAnswers[taskId] = state.taskAnswers[taskId].filter(val => val !== checkbox.value);
+            }
+            saveState();
+        }
+
+        function checkMatching(taskId) {
+            const selects = document.querySelectorAll(`#${taskId} .matching-select`);
+            selects.forEach((select, index) => {
+                state.taskAnswers[taskId][index] = select.value;
+            });
+            saveState();
+        }
+
+        function moveUp(button) {
+            const item = button.parentElement.parentElement;
+            const prevItem = item.previousElementSibling;
+            if (prevItem) {
+                item.parentElement.insertBefore(item, prevItem);
+                updateSortableState();
+            }
+        }
+
+        function moveDown(button) {
+            const item = button.parentElement.parentElement;
+            const nextItem = item.nextElementSibling;
+            if (nextItem) {
+                item.parentElement.insertBefore(nextItem, item);
+                updateSortableState();
+            }
+        }
+
+        function updateSortableState() {
+            const items = document.querySelectorAll('.sortable-item');
+            state.taskAnswers.task4 = Array.from(items).map(item => item.getAttribute('data-value'));
+            saveState();
+        }
+
+        function selectTrueFalse(element, taskId, value) {
+            const container = element.parentElement;
+            const options = container.querySelectorAll('.true-false-option');
+            options.forEach(opt => {
+                opt.classList.remove('selected-true', 'selected-false');
+            });
+            
+            if (value) {
+                element.classList.add('selected-true');
+            } else {
+                element.classList.add('selected-false');
+            }
+            
+            const taskPart = taskId.slice(-1); // 'a' или 'b'
+            state.taskAnswers.task6[taskPart] = value;
+            saveState();
+        }
+
+        // ScoringManager - подсчет результатов и бонусов
+        function checkAllTasks() {
+            clearInterval(state.timerInterval);
+            
+            // Проверяем задания и выставляем баллы
+            let correctAnswers = 0;
+            const totalTasks = 6;
+            
+            // Задание 1
+            if (state.taskAnswers.task1 === 'b') {
+                correctAnswers++;
+                showFeedback('task1', 'Верно! Объектом экологического права является окружающая среда.', true);
+            } else {
+                showFeedback('task1', 'Неверно. Объектом экологического права является окружающая среда.', false);
+            }
+            
+            // Задание 2
+            const correctTask2 = ['a', 'b', 'd'];
+            const userTask2 = state.taskAnswers.task2.sort().join('');
+            const correctTask2Str = correctTask2.sort().join('');
+            
+            if (userTask2 === correctTask2Str) {
+                correctAnswers++;
+                showFeedback('task2', 'Верно! Все выбранные права закреплены в ст. 42 Конституции РФ.', true);
+            } else {
+                showFeedback('task2', 'Неверно. Ст. 42 Конституции РФ закрепляет права на благоприятную окружающую среду, достоверную информацию и возмещение ущерба.', false);
+            }
+            
+            // Задание 3
+            const correctTask3 = {0: 'b', 1: 'a', 2: 'c'};
+            let task3Correct = true;
+            
+            for (let i = 0; i < 3; i++) {
+                if (state.taskAnswers.task3[i] !== correctTask3[i]) {
+                    task3Correct = false;
+                    break;
+                }
+            }
+            
+            if (task3Correct) {
+                correctAnswers++;
+                showFeedback('task3', 'Верно! Все соответствия установлены правильно.', true);
+            } else {
+                showFeedback('task3', 'Неверно. Правильные соответствия: Административная - штрафы; Уголовная - лишение свободы; Имущественная - возмещение вреда.', false);
+            }
+            
+            // Задание 4
+            const correctTask4 = ['a', 'b', 'c', 'd'];
+            const userTask4 = state.taskAnswers.task4;
+            let task4Correct = true;
+            
+            for (let i = 0; i < correctTask4.length; i++) {
+                if (userTask4[i] !== correctTask4[i]) {
+                    task4Correct = false;
+                    break;
+                }
+            }
+            
+            if (task4Correct) {
+                correctAnswers++;
+                showFeedback('task4', 'Верно! Правильная последовательность: Нормирование → Экологическая экспертиза → Экологический контроль → Экологический мониторинг.', true);
+            } else {
+                showFeedback('task4', 'Неверно. Правильная последовательность: Нормирование → Экологическая экспертиза → Экологический контроль → Экологический мониторинг.', false);
+            }
+            
+            // Задание 5
+            const blank1 = document.getElementById('blank1').value.toLowerCase().trim();
+            const blank2 = document.getElementById('blank2').value.toLowerCase().trim();
+            
+            state.taskAnswers.task5.blank1 = blank1;
+            state.taskAnswers.task5.blank2 = blank2;
+            
+            const correctBlank1 = 'денежная';
+            const correctBlank2 = 'загрязнением';
+            
+            if (blank1 === correctBlank1 && blank2 === correctBlank2) {
+                correctAnswers++;
+                showFeedback('task5', 'Верно! Эколого-экономический ущерб — это денежная оценка негативных изменений, вызванных загрязнением.', true);
+            } else {
+                showFeedback('task5', `Неверно. Правильный ответ: "Эколого-экономический ущерб — это денежная оценка негативных изменений, вызванных загрязнением или нерациональным использованием природных ресурсов."`, false);
+            }
+            
+            // Задание 6
+            const correctTask6a = false;
+            const correctTask6b = false;
+            
+            let task6Correct = 0;
+            
+            if (state.taskAnswers.task6.a === correctTask6a) {
+                task6Correct++;
+                showFeedback('task6a', 'Верно! Экологическая экспертиза проводится ДО реализации проекта.', true);
+            } else {
+                showFeedback('task6a', 'Неверно. Экологическая экспертиза проводится ДО реализации проекта для оценки его потенциального воздействия.', false);
+            }
+            
+            if (state.taskAnswers.task6.b === correctTask6b) {
+                task6Correct++;
+                showFeedback('task6b', 'Верно! Диспозитивный метод основан на равенстве сторон, а императивный — на властных предписаниях.', true);
+            } else {
+                showFeedback('task6b', 'Неверно. Диспозитивный метод основан на равенстве сторон, а императивный — на властных предписаниях.', false);
+            }
+            
+            // Задание 6 считается правильно выполненным, если оба ответа верны
+            if (task6Correct === 2) {
+                correctAnswers++;
+            }
+            
+            // Подсчет итогового балла
+            const baseScore = correctAnswers * 10;
+            const timeBonus = Math.floor(state.tasksTimeLeft / 30);
+            const totalScore = baseScore + timeBonus;
+            
+            // Сохраняем результат
+            state.scores.attempts++;
+            if (totalScore > state.scores.bestScore) {
+                state.scores.bestScore = totalScore;
+            }
+            
+            // Показываем результаты
+            showResults(correctAnswers, totalTasks, baseScore, timeBonus, totalScore);
+            navigateToStep(4);
+        }
+
+        function showFeedback(taskId, message, isCorrect) {
+            const feedbackElement = document.getElementById(`feedback-${taskId}`);
+            feedbackElement.textContent = message;
+            feedbackElement.classList.remove('hidden', 'feedback-correct', 'feedback-incorrect');
+            feedbackElement.classList.add(isCorrect ? 'feedback-correct' : 'feedback-incorrect');
+        }
+
+        function showResults(correct, total, baseScore, timeBonus, totalScore) {
+            document.getElementById('final-score').textContent = totalScore;
+            
+            const percentage = Math.round((correct / total) * 100);
+            document.getElementById('score-message').innerHTML = `<h3>Вы выполнили ${correct} из ${total} заданий правильно (${percentage}%)</h3>`;
+            document.getElementById('score-details').textContent = `Базовые баллы: ${baseScore} (${correct} × 10)`;
+            document.getElementById('bonus-details').textContent = `Бонус за скорость: +${timeBonus} баллов`;
+            
+            // Показываем соответствующее сообщение в зависимости от результата
+            document.querySelectorAll('#excellent-result, #good-result, #average-result, #poor-result').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            if (percentage >= 90) {
+                document.getElementById('excellent-result').classList.remove('hidden');
+            } else if (percentage >= 70) {
+                document.getElementById('good-result').classList.remove('hidden');
+            } else if (percentage >= 50) {
+                document.getElementById('average-result').classList.remove('hidden');
+            } else {
+                document.getElementById('poor-result').classList.remove('hidden');
+            }
+        }
+
+        // StorageManager - работа с localStorage
+        function saveState() {
+            localStorage.setItem('ecoLawLessonState', JSON.stringify(state));
+        }
+
+        function loadState() {
+            const savedState = localStorage.getItem('ecoLawLessonState');
+            if (savedState) {
+                const parsedState = JSON.parse(savedState);
+                Object.assign(state, parsedState);
+                
+                // Восстанавливаем ответы в интерфейсе
+                restoreAnswers();
+                
+                // Если был активен таймер, обновляем отображение
+                if (state.currentStep === 3) {
+                    updateTimerDisplay();
+                }
+            }
+            
+            // Загружаем рейтинг
+            loadRating();
+        }
+
+        function restoreAnswers() {
+            // Восстановление ответов заданий (упрощенная версия)
+            // В реальном приложении нужно восстановить состояние всех элементов интерфейса
+        }
+
+        function saveResult() {
+            const name = document.getElementById('student-name').value.trim();
+            if (!name) {
+                alert('Пожалуйста, введите ваше имя');
+                return;
+            }
+            
+            const totalScore = parseInt(document.getElementById('final-score').textContent);
+            const today = new Date();
+            const dateStr = `${today.getDate().toString().padStart(2, '0')}.${(today.getMonth()+1).toString().padStart(2, '0')}.${today.getFullYear()}`;
+            
+            const newResult = {
+                name: name,
+                score: totalScore,
+                date: dateStr
+            };
+            
+            state.rating.push(newResult);
+            
+            // Сортируем рейтинг по убыванию баллов
+            state.rating.sort((a, b) => b.score - a.score);
+            
+            // Ограничиваем топ-5
+            if (state.rating.length > 5) {
+                state.rating = state.rating.slice(0, 5);
+            }
+            
+            saveState();
+            updateRatingTable();
+            navigateToStep(5);
+        }
+
+        function loadRating() {
+            const savedRating = localStorage.getItem('ecoLawLessonRating');
+            if (savedRating) {
+                state.rating = JSON.parse(savedRating);
+                updateRatingTable();
+            }
+        }
+
+        function updateRatingTable() {
+            const table = document.getElementById('rating-table');
+            // Очищаем таблицу, кроме заголовка
+            while (table.rows.length > 1) {
+                table.deleteRow(1);
+            }
+            
+            // Заполняем таблицу рейтинга
+            state.rating.forEach((result, index) => {
+                const row = table.insertRow();
+                row.insertCell(0).textContent = index + 1;
+                row.insertCell(1).textContent = result.name;
+                row.insertCell(2).textContent = result.score;
+                row.insertCell(3).textContent = result.date;
+            });
+            
+            // Сохраняем рейтинг отдельно
+            localStorage.setItem('ecoLawLessonRating', JSON.stringify(state.rating));
+        }
+
+        function resetProgress() {
+            if (confirm('Вы уверены, что хотите начать урок заново? Весь прогресс будет сброшен.')) {
+                // Сбрасываем состояние
+                state.currentStep = 1;
+                state.tasksTimeLeft = 480;
+                state.taskAnswers = {
+                    task1: null,
+                    task2: [],
+                    task3: {0: null, 1: null, 2: null},
+                    task4: [],
+                    task5: {blank1: '', blank2: ''},
+                    task6: {a: null, b: null}
+                };
+                
+                // Останавливаем таймер
+                if (state.timerInterval) {
+                    clearInterval(state.timerInterval);
+                    state.timerInterval = null;
+                }
+                
+                // Сбрасываем UI
+                document.querySelectorAll('.option, .true-false-option').forEach(el => {
+                    el.classList.remove('selected', 'selected-true', 'selected-false');
+                });
+                
+                document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => {
+                    el.checked = false;
+                });
+                
+                document.querySelectorAll('.matching-select').forEach(el => {
+                    el.value = '';
+                });
+                
+                document.querySelectorAll('.blank-input').forEach(el => {
+                    el.value = '';
+                });
+                
+                document.querySelectorAll('.feedback').forEach(el => {
+                    el.classList.add('hidden');
+                });
+                
+                // Восстанавливаем исходный порядок в задании 4
+                const sortableList = document.getElementById('sortable-list');
+                const items = Array.from(sortableList.children);
+                items.sort((a, b) => {
+                    const values = ['c', 'a', 'b', 'd'];
+                    return values.indexOf(a.getAttribute('data-value')) - values.indexOf(b.getAttribute('data-value'));
+                });
+                
+                items.forEach(item => sortableList.appendChild(item));
+                
+                // Переходим к первому шагу
+                navigateToStep(1);
+                saveState();
+            }
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            loadState();
+            navigateToStep(state.currentStep);
+            
+            // Инициализируем состояние задания 4
+            updateSortableState();
+        });
+    </script>
+</body>
+</html>
